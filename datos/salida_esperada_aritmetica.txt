@@ -1,0 +1,15 @@
+add  rax, rbx     1500 + 2750          = 4250  CF=0 ZF=0 SF=0 OF=0
+add  al, 200      100 + 200 (8 bits)   = 44  CF=1 ZF=0 SF=0 OF=0
+sub  rax, rbx     1000 - 2500          = -1500  CF=1 ZF=0 SF=1 OF=0
+add  rax, 1       INT64_MAX + 1        = -9223372036854775808  CF=0 ZF=0 SF=1 OF=1
+neg  rax          -(1500)              = -1500  CF=1 ZF=0 SF=1 OF=0
+add/adc 128 bits  (2^64 - 1) + 1       = 0x0000000000000001_0000000000000000  CF=0 ZF=0 SF=0 OF=0
+sub/sbb 128 bits  2^64 - 1             = 0x0000000000000000_FFFFFFFFFFFFFFFF  CF=0 ZF=1 SF=0 OF=0
+mul  rbx          123 * 456            = 0x0000000000000000_000000000000DB18  CF=0 OF=0
+mul  rbx          (2^64 - 1) * 2       = 0x0000000000000001_FFFFFFFFFFFFFFFE  CF=1 OF=1
+imul rax, rbx     -25 * 4              = -100  CF=0 OF=0
+imul rax, rbx, 10 37 * 10              = 370  CF=0 OF=0
+div  rbx          1000 / 7, cociente   = 142  (banderas indefinidas)
+                  1000 / 7, residuo    = 6  (banderas indefinidas)
+idiv rbx          -1000 / 7, cociente  = -142  (banderas indefinidas)
+                  -1000 / 7, residuo   = -6  (banderas indefinidas)
