@@ -1,0 +1,9 @@
+.git
+*.o
+*.lst
+*.so
+aritmetica
+medicion
+depura_curp
+salida_aritmetica.txt
+__pycache__/
